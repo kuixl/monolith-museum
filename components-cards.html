@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;700&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #F8F9FA; padding: 24px; font-family: 'Inter', sans-serif; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+  
+  .object-card {
+    background: #fff; border: 1px solid #DEDFE3; padding: 0;
+    display: flex; flex-direction: column;
+  }
+  .card-img { background: #212529; height: 160px; overflow: hidden; position: relative; }
+  .card-img img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(100%); }
+  .card-body { padding: 20px 20px 16px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+  .card-meta { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #ADB5BD; letter-spacing: 0.05em; }
+  .card-title { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 18px; color: #212529; line-height: 1.1; }
+  .card-subtitle { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; color: #495057; }
+  .card-footer { border-top: 1px solid #DEDFE3; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; }
+  .card-link { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #495057; text-decoration: underline; }
+
+  .list-item { border-bottom: 1px solid #DEDFE3; padding: 16px 0; display: grid; grid-template-columns: 60px 1fr auto; gap: 16px; align-items: center; background: #fff; padding-left: 20px; padding-right: 20px; }
+  .list-num { font-family: 'IBM Plex Mono', monospace; font-weight: 700; font-size: 20px; color: #ADB5BD; }
+  .list-title { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px; color: #212529; }
+  .list-date { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #ADB5BD; }
+</style>
+</head>
+<body>
+  <div style="margin-bottom:16px;">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#ADB5BD;letter-spacing:0.08em;margin-bottom:8px;">OBJECT CARD — grid view</div>
+    <div class="grid">
+      <div class="object-card">
+        <div class="card-img"><img src="../assets/object-hero-1.png" alt="Object No. 1 — fashion object photograph"></div>
+        <div class="card-body">
+          <div class="card-meta">Object No. 1 · January 2025</div>
+          <div class="card-title">The Vessel</div>
+          <div class="card-subtitle">A study in porcelain and silence.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">Explore Object →</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#ADB5BD;">6.902$</span>
+        </div>
+      </div>
+      <div class="object-card" style="border-left:none;">
+        <div class="card-img" style="background:#2A2A2A;"><img src="../assets/object-hero-2.png" alt="Object No. 2 — editorial photograph"></div>
+        <div class="card-body">
+          <div class="card-meta">Object No. 2 · February 2025</div>
+          <div class="card-title">The Coat</div>
+          <div class="card-subtitle">Wool. Absence. Structured emptiness.</div>
+        </div>
+        <div class="card-footer">
+          <span class="card-link">Explore Object →</span>
+          <span style="font-family:'IBM Plex Mono',monospace;font-size:11px;color:#ADB5BD;">9.910$</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:10px;color:#ADB5BD;letter-spacing:0.08em;margin-bottom:8px;">ARCHIVE LIST ITEM</div>
+  <div>
+    <div class="list-item"><span class="list-num">01</span><span class="list-title">Object No. 1 — The Vessel</span><span class="list-date">January 2025</span></div>
+    <div class="list-item"><span class="list-num">02</span><span class="list-title">Object No. 2 — The Coat</span><span class="list-date">February 2025</span></div>
+    <div class="list-item"><span class="list-num">03</span><span class="list-title">Object No. 3 — The Glove</span><span class="list-date">March 2025</span></div>
+  </div>
+</body>
+</html>

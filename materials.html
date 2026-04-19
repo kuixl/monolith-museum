@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Materials — MONOLITH MUSEUM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="materials">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">MONOLITH</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Object</a></li>
+        <li><a href="exhibitions.html">Archive</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="subscribe.html">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="mat-head">
+    <div class="page-meta">Object No. 3 · Transformation</div>
+    <h1>From earth to vessel.</h1>
+    <p>The chain of transformation. Five stages between raw material and finished form. Select a stage to study it.</p>
+  </div>
+
+  <div class="mat-layout">
+    <div class="mat-schema" role="tablist" aria-label="Material transformation stages">
+      <button class="mat-node" role="tab" data-step="clay" aria-expanded="true" aria-controls="mat-panel">
+        <span class="step-num">01</span>CLAY<span class="step-param">Kaolin · 70%</span>
+      </button>
+      <div class="mat-arrow" aria-hidden="true">│</div>
+      <button class="mat-node" role="tab" data-step="purify" aria-expanded="false" aria-controls="mat-panel">
+        <span class="step-num">02</span>PURIFICATION<span class="step-param">0.3 mm sieve</span>
+      </button>
+      <div class="mat-arrow" aria-hidden="true">│</div>
+      <button class="mat-node" role="tab" data-step="form" aria-expanded="false" aria-controls="mat-panel">
+        <span class="step-num">03</span>FORMING<span class="step-param">12 rotations</span>
+      </button>
+      <div class="mat-arrow" aria-hidden="true">│</div>
+      <button class="mat-node" role="tab" data-step="fire" aria-expanded="false" aria-controls="mat-panel">
+        <span class="step-num">04</span>FIRING<span class="step-param">1370°C</span>
+      </button>
+      <div class="mat-arrow" aria-hidden="true">│</div>
+      <button class="mat-node" role="tab" data-step="glaze" aria-expanded="false" aria-controls="mat-panel">
+        <span class="step-num">05</span>GLAZING<span class="step-param">Matte finish</span>
+      </button>
+    </div>
+
+    <aside class="mat-panel" id="mat-panel" role="tabpanel" aria-live="polite">
+      <div class="panel-media">
+        <img id="matImg" src="assets/object-closeup.png" alt="Macro of refined kaolin clay — pale, fine, powdery.">
+      </div>
+      <div class="panel-param" id="matParam">Kaolin · 70%</div>
+      <h2 id="matTitle">Clay</h2>
+      <p class="panel-body" id="matBody">The foundation. White kaolin from Limoges, extracted from a single vein, aged under tarpaulin for eight weeks. Its fineness determines what the vessel can become.</p>
+      <div class="panel-origin" id="matOrigin">Origin · Limoges, France</div>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Monolith Museum · Accessible to all.</div>
+    <div class="footer-links">
+      <a href="manifesto.html">Manifesto</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+    <button class="toggle-btn" id="motionToggle" aria-pressed="false">Reduce Motion</button>
+  </div>
+</footer>
+
+<script>
+var DATA = {
+  clay:   { title:'Clay',         param:'Kaolin · 70%',        origin:'Origin · Limoges, France',
+            body:'The foundation. White kaolin from Limoges, extracted from a single vein, aged under tarpaulin for eight weeks. Its fineness determines what the vessel can become.',
+            img:'assets/object-closeup.png',
+            alt:'Macro of refined kaolin clay — pale, fine, powdery.' },
+  purify: { title:'Purification', param:'0.3 mm sieve',        origin:'Workshop · Périgueux',
+            body:'The clay is slaked, stirred, and passed through a 0.3 mm bronze sieve three times. Iron particles are removed by hand with a rare-earth magnet. What remains is pure enough to remember no previous shape.',
+            img:'assets/object-detail.png',
+            alt:'A bronze sieve suspended over a shallow basin, pale clay slip draining through.' },
+  form:   { title:'Forming',      param:'12 rotations',        origin:'By hand · single potter',
+            body:'Twelve rotations on the wheel. Then sculpting by hand — thumb, palm, a wooden rib. The vessel is not measured; it is felt. A single form, completed in one session.',
+            img:'assets/object.png',
+            alt:'Hands shaping wet clay on a rotating wheel, the form rising beneath the thumb.' },
+  fire:   { title:'Firing',       param:'1370°C · 14 hours',   origin:'Reduction kiln · gas',
+            body:'The chemical transformation. At 1370°C the clay ceases to be clay. The molecular structure fuses into vitrified porcelain. This change is permanent and invisible to the eye.',
+            img:'assets/object-detail.png',
+            alt:'The interior of a gas reduction kiln, a single vessel at peak temperature.' },
+  glaze:  { title:'Glazing',      param:'Matte immersion',     origin:'Recipe · archive-private',
+            body:'A single immersion. The glaze is formulated to hold light without reflecting it. Three seconds submerged, twenty seconds to drain, a second firing at 1240°C. Finished.',
+            img:'assets/object-closeup.png',
+            alt:'A finished vessel being lifted from a bath of opaque white glaze.' }
+};
+
+var nodes = document.querySelectorAll('.mat-node');
+var img    = document.getElementById('matImg');
+var title  = document.getElementById('matTitle');
+var param  = document.getElementById('matParam');
+var body   = document.getElementById('matBody');
+var origin = document.getElementById('matOrigin');
+
+function select(step){
+  var d = DATA[step]; if (!d) return;
+  nodes.forEach(function(n){ n.setAttribute('aria-expanded', n.dataset.step === step ? 'true':'false'); });
+  img.src = d.img; img.alt = d.alt;
+  title.textContent = d.title;
+  param.textContent = d.param;
+  body.textContent = d.body;
+  origin.textContent = d.origin;
+}
+
+nodes.forEach(function(n){
+  n.addEventListener('click', function(){ select(n.dataset.step); });
+  n.addEventListener('keydown', function(e){
+    var arr = Array.prototype.slice.call(nodes);
+    var i = arr.indexOf(n);
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') { e.preventDefault(); arr[(i+1)%arr.length].focus(); arr[(i+1)%arr.length].click(); }
+    if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  { e.preventDefault(); arr[(i-1+arr.length)%arr.length].focus(); arr[(i-1+arr.length)%arr.length].click(); }
+  });
+});
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

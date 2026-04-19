@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Monolith Museum — UI Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+  html { font-size: 16px; }
+  body {
+    font-family: 'Inter', 'Helvetica Neue', sans-serif;
+    background: #fff;
+    color: #212529;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid #9C3A2B; outline-offset: 2px; }
+
+  /* Tweaks panel */
+  #tweaks-panel {
+    display: none;
+    position: fixed; bottom: 24px; right: 24px;
+    background: #000; border: 1px solid #333;
+    padding: 20px; z-index: 9999; width: 240px;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+  #tweaks-panel.visible { display: block; }
+  #tweaks-panel h4 { font-size: 11px; color: #ADB5BD; letter-spacing: 0.08em; margin-bottom: 14px; }
+  #tweaks-panel label { font-size: 11px; color: #fff; display: block; margin-bottom: 10px; cursor: pointer; }
+  #tweaks-panel label input { margin-right: 8px; accent-color: #9C3A2B; }
+  #tweaks-panel select {
+    width: 100%; background: #2A2A2A; color: #fff;
+    border: 1px solid #333; padding: 6px 8px; font-family: inherit;
+    font-size: 11px; margin-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<!-- Tweaks panel -->
+<div id="tweaks-panel">
+  <h4>TWEAKS</h4>
+  <label><input type="checkbox" id="tweak-reduced-motion"> Reduce motion</label>
+  <label><input type="checkbox" id="tweak-high-contrast"> High contrast mode</label>
+  <div style="margin-top:4px;">
+    <div style="font-size:11px;color:#ADB5BD;margin-bottom:6px;">START SCREEN</div>
+    <select id="tweak-screen">
+      <option value="home">Homepage</option>
+      <option value="archive">Archive</option>
+      <option value="testimonials">Testimonials</option>
+      <option value="philosophy">Philosophy</option>
+      <option value="materials">Materials</option>
+    </select>
+  </div>
+</div>
+
+<script type="text/babel" src="Header.jsx"></script>
+<script type="text/babel" src="Footer.jsx"></script>
+<script type="text/babel" src="Hero.jsx"></script>
+<script type="text/babel" src="ArchiveGrid.jsx"></script>
+
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "reducedMotion": false,
+  "highContrast": false,
+  "startScreen": "home"
+}/*EDITMODE-END*/;
+
+function SubscribeScreen({ onBack }) {
+  const [email, setEmail] = React.useState('');
+  const [submitted, setSubmitted] = React.useState(false);
+
+  return (
+    <section style={{ background: '#fff', padding: '80px 32px', minHeight: 400 }}>
+      <h1 style={{ fontFamily: "'Inter',sans-serif", fontWeight: 700, fontSize: 80, letterSpacing: '-0.02em', color: '#212529', lineHeight: 1, marginBottom: 24 }}>Subscribe</h1>
+      <p style={{ fontFamily: "'Inter',sans-serif", fontSize: 18, color: '#495057', marginBottom: 48, maxWidth: 500 }}>
+        One object. One month. One dispatch. No noise.
+      </p>
+      {submitted ? (
+        <div style={{ borderLeft: '2px solid #212529', paddingLeft: 16 }}>
+          <p style={{ fontFamily: "'IBM Plex Mono',monospace", fontSize: 16, color: '#212529' }}>
+            Noted. You will hear from us when the next object is acquired.
+          </p>
+        </div>
+      ) : (
+        <div style={{ display: 'flex', maxWidth: 480 }}>
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder="your@email.com"
+            style={{
+              flex: 1, border: '1px solid #DEDFE3', borderRight: 'none',
+              fontFamily: "'Inter',sans-serif", fontSize: 14, color: '#212529',
+              padding: '14px 16px', background: '#fff', outline: 'none',
+            }}
+            onFocus={e => e.target.style.borderColor = '#212529'}
+            onBlur={e => e.target.style.borderColor = '#DEDFE3'}
+          />
+          <button
+            onClick={() => setSubmitted(true)}
+            style={{
+              background: '#000', color: '#fff', border: '1px solid #000',
+              fontFamily: "'IBM Plex Mono',monospace", fontWeight: 700, fontSize: 12,
+              letterSpacing: '0.05em', padding: '14px 24px', cursor: 'pointer',
+            }}
+          >SUBSCRIBE</button>
+        </div>
+      )}
+    </section>
+  );
+}
+
+function App() {
+  const saved = localStorage.getItem('mm-screen');
+  const tweaks = { ...TWEAK_DEFAULTS };
+  const [page, setPage] = React.useState(saved || tweaks.startScreen || 'home');
+  const [tweaksVisible, setTweaksVisible] = React.useState(false);
+
+  React.useEffect(() => {
+    localStorage.setItem('mm-screen', page);
+  }, [page]);
+
+  // Tweaks panel wiring
+  React.useEffect(() => {
+    const panel = document.getElementById('tweaks-panel');
+    const screenSel = document.getElementById('tweak-screen');
+    const reducedChk = document.getElementById('tweak-reduced-motion');
+    const contrastChk = document.getElementById('tweak-high-contrast');
+
+    if (screenSel) {
+      screenSel.value = page;
+      screenSel.addEventListener('change', e => setPage(e.target.value));
+    }
+    if (reducedChk) {
+      reducedChk.addEventListener('change', e => {
+        document.documentElement.style.setProperty('--motion', e.target.checked ? 'none' : 'auto');
+      });
+    }
+    if (contrastChk) {
+      contrastChk.addEventListener('change', e => {
+        document.body.style.background = e.target.checked ? '#000' : '#fff';
+        document.body.style.color = e.target.checked ? '#fff' : '#212529';
+      });
+    }
+
+    const handler = e => {
+      if (e.data?.type === '__activate_edit_mode') {
+        panel.classList.add('visible');
+        setTweaksVisible(true);
+      }
+      if (e.data?.type === '__deactivate_edit_mode') {
+        panel.classList.remove('visible');
+        setTweaksVisible(false);
+      }
+    };
+    window.addEventListener('message', handler);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', handler);
+  }, []);
+
+  const renderScreen = () => {
+    switch (page) {
+      case 'home': return <Hero onExplore={() => setPage('archive')} />;
+      case 'archive': return <ArchiveScreen onItemClick={() => setPage('testimonials')} />;
+      case 'testimonials': return <TestimonialsScreen />;
+      case 'philosophy': return <PhilosophyScreen />;
+      case 'materials': return <MaterialsScreen />;
+      case 'subscribe': return <SubscribeScreen onBack={() => setPage('home')} />;
+      default: return <Hero onExplore={() => setPage('archive')} />;
+    }
+  };
+
+  return (
+    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Header currentPage={page} onNav={setPage} />
+      <main style={{ flex: 1, maxWidth: 1200, width: '100%', margin: '0 auto' }}>
+        {renderScreen()}
+      </main>
+      <Footer onNav={setPage} />
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>

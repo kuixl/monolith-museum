@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archive — MONOLITH MUSEUM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="exhibitions">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">MONOLITH</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Object</a></li>
+        <li><a href="exhibitions.html">Archive</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="subscribe.html">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="exhib-head">
+    <div class="page-meta">The Archive · 2025 – 2026</div>
+    <h1>A chronological index of acquired objects.</h1>
+    <p>Twelve objects. One year. An ongoing study. Each number marks a point of convergence between material, form, and time.</p>
+  </div>
+
+  <div class="exhib-grid" id="exhibGrid"></div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Monolith Museum · Accessible to all.</div>
+    <div class="footer-links">
+      <a href="manifesto.html">Manifesto</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+    <button class="toggle-btn" id="motionToggle" aria-pressed="false">Reduce Motion</button>
+  </div>
+</footer>
+
+<script>
+var ITEMS = [
+  { no: 1,  title: 'The Vessel',      month: 'January 2025',   mat: 'Porcelain · Limoges',    ascii: '[░]' },
+  { no: 2,  title: 'The Coat',        month: 'February 2025',  mat: 'Wool gabardine · Vienna',ascii: '[▒]' },
+  { no: 3,  title: 'The Cup',         month: 'March 2026',     mat: 'Kaolin · matte glaze',   ascii: '[▓]', current: true },
+  { no: 4,  title: 'The Glove',       month: 'April 2025',     mat: 'Nappa · Milan',          ascii: '[▒]' },
+  { no: 5,  title: 'The Hem',         month: 'May 2025',       mat: 'Linen · Belfast',        ascii: '[░]' },
+  { no: 6,  title: 'The Collar',      month: 'June 2025',      mat: 'Bleached cotton',        ascii: '[▒]' },
+  { no: 7,  title: 'The Lining',      month: 'July 2025',      mat: 'Silk cupro',             ascii: '[░]' },
+  { no: 8,  title: 'The Sole',        month: 'August 2025',    mat: 'Vegetable-tanned leather',ascii:'[▓]' },
+  { no: 9,  title: 'The Seam',        month: 'September 2025', mat: 'Single-thread cotton',   ascii: '[░]' },
+  { no: 10, title: 'The Label',       month: 'October 2025',   mat: 'Woven viscose',          ascii: '[▒]' },
+  { no: 11, title: 'The Button',      month: 'November 2025',  mat: 'Horn · river buffalo',   ascii: '[▓]' },
+  { no: 12, title: 'The Shadow',      month: 'December 2025',  mat: 'Pigment · bone black',   ascii: '[░]' }
+];
+var imgs = ['assets/object.png', 'assets/object-detail.png', 'assets/object-closeup.png'];
+
+var grid = document.getElementById('exhibGrid');
+ITEMS.forEach(function(it, i){
+  var a = document.createElement('a');
+  a.href = it.current ? 'index.html' : 'stories.html';
+  a.className = 'exhib-card' + (it.current ? ' current' : '');
+  a.setAttribute('aria-label', 'Object No. ' + it.no + ' — ' + it.title + ', ' + it.month + (it.current ? ', current exhibition' : ''));
+  var src = imgs[i % imgs.length];
+  a.innerHTML =
+    '<div class="exhib-media">' +
+      '<img src="' + src + '" alt="" loading="lazy">' +
+    '</div>' +
+    '<div class="exhib-body">' +
+      '<div class="exhib-meta">Object No. ' + String(it.no).padStart(2,'0') + ' · ' + it.month + ' <span aria-hidden="true">' + it.ascii + '</span></div>' +
+      '<div class="exhib-title">' + it.title + '</div>' +
+      '<div class="exhib-mat">' + it.mat + '</div>' +
+    '</div>';
+  grid.appendChild(a);
+});
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

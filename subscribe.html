@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscribe — MONOLITH MUSEUM</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="subscribe">
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="index.html" class="brand">MONOLITH</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="index.html">Object</a></li>
+        <li><a href="exhibitions.html">Archive</a></li>
+        <li><a href="stories.html">Stories</a></li>
+        <li><a href="materials.html">Materials</a></li>
+        <li><a href="manifesto.html">Manifesto</a></li>
+        <li><a href="subscribe.html">Subscribe</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="sub-shell">
+    <div class="page-meta">Subscribe</div>
+    <h1>Receive one email per month.</h1>
+    <p class="lead">One object. One dispatch. No noise, no promotions. The archive announces itself quietly.</p>
+
+    <form class="sub-form" id="subForm" novalidate>
+      <div>
+        <label for="subEmail">Email address</label>
+        <input type="email" id="subEmail" name="email" required placeholder="your@email.com" autocomplete="email">
+      </div>
+      <button type="submit" class="sub-submit">Subscribe →</button>
+      <p class="sub-footnote">Unsubscribe at any time. We retain nothing beyond the address itself.</p>
+    </form>
+
+    <div class="sub-success hidden" id="subSuccess" role="status" aria-live="polite">
+      <h2>You are subscribed.</h2>
+      <p>The next object will arrive on the first of the month. Until then, the current object remains in the archive for study.</p>
+      <a href="index.html">View Object No. 3 →</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>© 2026 Monolith Museum · Accessible to all.</div>
+    <div class="footer-links">
+      <a href="manifesto.html">Manifesto</a>
+      <a href="subscribe.html">Subscribe</a>
+    </div>
+    <button class="toggle-btn" id="motionToggle" aria-pressed="false">Reduce Motion</button>
+  </div>
+</footer>
+
+<script>
+var form = document.getElementById('subForm');
+var success = document.getElementById('subSuccess');
+var input = document.getElementById('subEmail');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var v = input.value.trim();
+  if (!v || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) {
+    input.focus();
+    input.style.borderColor = 'var(--accent)';
+    return;
+  }
+  form.classList.add('hidden');
+  success.classList.remove('hidden');
+  success.querySelector('h2').focus && success.querySelector('h2').focus();
+});
+</script>
+<script src="shared.js"></script>
+</body>
+</html>

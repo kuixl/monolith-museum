@@ -1,0 +1,301 @@
+/*
+ * MONOLITH MUSEUM — Design Token CSS
+ * Source: Figma file "Untitled.fig" + brand brief
+ *
+ * FONT NOTE: Neue Haas Grotesk Display Pro is a paid font.
+ * Inter is used as a fallback substitute. Provide the actual
+ * font files and update the @font-face block below.
+ */
+
+/* ─────────────────────────────────────────────────────────────
+   WEBFONTS
+   ───────────────────────────────────────────────────────────── */
+
+/* IBM Plex Mono — Google Fonts (free) */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,300;0,400;0,500;0,700;1,400;1,700&display=swap');
+
+/* Inter — substitute for Neue Haas Grotesk Display Pro */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;700&display=swap');
+
+/*
+ * PAID FONT PLACEHOLDER:
+ * When Neue Haas Grotesk Display Pro font files are provided,
+ * add @font-face blocks here and update --font-sans below.
+ *
+ * @font-face {
+ *   font-family: 'Neue Haas Grotesk Display Pro';
+ *   src: url('fonts/NHaasGroteskDPPro-55Rg.woff2') format('woff2');
+ *   font-weight: 400;
+ *   font-style: normal;
+ * }
+ * @font-face {
+ *   font-family: 'Neue Haas Grotesk Display Pro';
+ *   src: url('fonts/NHaasGroteskDPPro-65Md.woff2') format('woff2');
+ *   font-weight: 500;
+ *   font-style: normal;
+ * }
+ * @font-face {
+ *   font-family: 'Neue Haas Grotesk Display Pro';
+ *   src: url('fonts/NHaasGroteskDPPro-75Bd.woff2') format('woff2');
+ *   font-weight: 700;
+ *   font-style: normal;
+ * }
+ */
+
+
+/* ─────────────────────────────────────────────────────────────
+   COLOR TOKENS
+   ───────────────────────────────────────────────────────────── */
+:root {
+
+  /* Base palette */
+  --color-black:         #000000;
+  --color-white:         #FFFFFF;
+  --color-concrete:      #2A2A2A;
+  --color-ink-dark:      #212529;   /* rgb(33,37,41)   — primary text */
+  --color-ink-mid:       #495057;   /* rgb(73,80,87)   — secondary text */
+  --color-ink-light:     #ADB5BD;   /* rgb(173,181,189)— tertiary / disabled */
+  --color-border:        #DEDFE3;   /* rgb(222,223,223)— 1px borders */
+  --color-surface-grey:  #F8F9FA;   /* rgb(248,249,250)— light section bg */
+  --color-mid-grey:      #343434;   /* rgb(52,52,52)   — dark bg variant */
+  --color-accent-red:    #9C3A2B;   /* error / rare accent only */
+  --color-digit-green:   #03D903;   /* terminal / code accent */
+
+  /* Semantic color aliases */
+  --bg-page:             var(--color-white);
+  --bg-nav:              var(--color-black);
+  --bg-footer:           var(--color-black);
+  --bg-section-alt:      var(--color-surface-grey);
+  --bg-section-dark:     var(--color-concrete);
+
+  --text-primary:        var(--color-ink-dark);
+  --text-secondary:      var(--color-ink-mid);
+  --text-disabled:       var(--color-ink-light);
+  --text-on-dark:        var(--color-white);
+  --text-accent:         var(--color-accent-red);
+  --text-mono:           var(--color-ink-dark);
+
+  --border-default:      var(--color-border);
+  --border-strong:       var(--color-ink-dark);
+  --border-on-dark:      var(--color-white);
+
+  --focus-ring:          var(--color-accent-red);   /* WCAG 2.2 visible focus */
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   TYPOGRAPHY TOKENS
+   ───────────────────────────────────────────────────────────── */
+:root {
+
+  /* Font families */
+  --font-sans:  'Neue Haas Grotesk Display Pro', 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-mono:  'IBM Plex Mono', 'Courier New', monospace;
+  --font-display: 'Neue Haas Grotesk Display Pro', 'Inter', 'Helvetica Neue', sans-serif;
+
+  /* Modular size scale (px) */
+  --text-2xs:  12px;
+  --text-xs:   13px;
+  --text-sm:   14px;
+  --text-base: 18px;
+  --text-md:   20px;
+  --text-lg:   24px;
+  --text-xl:   32px;
+  --text-2xl:  48px;
+  --text-3xl:  58px;
+  --text-4xl:  64px;
+  --text-5xl:  80px;
+  --text-6xl:  96px;
+  --text-7xl:  128px;
+
+  /* Line heights */
+  --leading-tight:   1.0;
+  --leading-snug:    1.2;
+  --leading-normal:  1.4;
+  --leading-relaxed: 1.6;
+
+  /* Letter spacing */
+  --tracking-tight:  -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.05em;
+  --tracking-caps:    0.08em;   /* for all-caps nav labels */
+
+  /* Font weights */
+  --weight-light:    300;
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-bold:     700;
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   SEMANTIC TYPOGRAPHY ROLES
+   ───────────────────────────────────────────────────────────── */
+:root {
+
+  /* Logo */
+  --type-logo-family:    var(--font-mono);
+  --type-logo-size:      var(--text-md);        /* 20px */
+  --type-logo-weight:    var(--weight-bold);
+  --type-logo-leading:   var(--leading-tight);
+
+  /* Nav links */
+  --type-nav-family:     var(--font-sans);
+  --type-nav-size:       var(--text-sm);        /* 14px */
+  --type-nav-weight:     var(--weight-medium);
+  --type-nav-leading:    var(--leading-tight);
+  --type-nav-tracking:   var(--tracking-caps);
+
+  /* H1 — page title */
+  --type-h1-family:      var(--font-display);
+  --type-h1-size:        var(--text-5xl);       /* 80px */
+  --type-h1-weight:      var(--weight-bold);
+  --type-h1-leading:     var(--leading-tight);
+  --type-h1-tracking:    var(--tracking-tight);
+
+  /* H2 — section quote */
+  --type-h2-family:      var(--font-display);
+  --type-h2-size:        var(--text-3xl);       /* 58px */
+  --type-h2-weight:      var(--weight-bold);
+  --type-h2-leading:     var(--leading-tight);
+  --type-h2-tracking:    var(--tracking-tight);
+
+  /* H3 — sub-heading / pull quote */
+  --type-h3-family:      var(--font-display);
+  --type-h3-size:        var(--text-lg);        /* 24px */
+  --type-h3-weight:      var(--weight-medium);
+  --type-h3-leading:     var(--leading-normal);
+
+  /* Body — main prose */
+  --type-body-family:    var(--font-sans);
+  --type-body-size:      var(--text-base);      /* 18px */
+  --type-body-weight:    var(--weight-regular);
+  --type-body-leading:   var(--leading-normal);
+
+  /* Small body — meta, captions */
+  --type-small-family:   var(--font-sans);
+  --type-small-size:     var(--text-sm);        /* 14px */
+  --type-small-weight:   var(--weight-regular);
+  --type-small-leading:  var(--leading-normal);
+
+  /* Mono — timestamps, labels, catalog IDs */
+  --type-mono-family:    var(--font-mono);
+  --type-mono-size:      var(--text-xs);        /* 13px */
+  --type-mono-weight:    var(--weight-regular);
+  --type-mono-leading:   var(--leading-normal);
+
+  /* Mono large — section labels, decorative */
+  --type-mono-lg-size:   var(--text-xl);        /* 32px */
+  --type-mono-lg-weight: var(--weight-bold);
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   SPACING TOKENS
+   ───────────────────────────────────────────────────────────── */
+:root {
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:   12px;
+  --space-4:   16px;
+  --space-6:   24px;
+  --space-8:   32px;
+  --space-10:  40px;
+  --space-12:  48px;
+  --space-16:  64px;
+  --space-20:  80px;
+  --space-24:  96px;
+  --space-32:  128px;
+
+  /* Layout */
+  --grid-columns:     10;
+  --grid-gutter:      32px;
+  --grid-margin:      40px;
+  --grid-max-width:   1440px;
+  --grid-content-width: 1200px;  /* common used width in Figma */
+
+  /* Component */
+  --nav-height:       80px;
+  --footer-height:    101px;
+  --border-radius:    0px;       /* STRICT: no rounding */
+}
+
+
+/* ─────────────────────────────────────────────────────────────
+   GLOBAL BASE RESET (import this alongside your reset)
+   ───────────────────────────────────────────────────────────── */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  border-radius: 0 !important;  /* enforce zero-radius brand rule */
+}
+
+body {
+  font-family:       var(--font-sans);
+  font-size:         var(--text-base);
+  font-weight:       var(--weight-regular);
+  line-height:       var(--leading-normal);
+  color:             var(--text-primary);
+  background-color:  var(--bg-page);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Focus ring — WCAG 2.2 AA */
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* Heading defaults */
+h1 {
+  font-family:    var(--type-h1-family);
+  font-size:      var(--type-h1-size);
+  font-weight:    var(--type-h1-weight);
+  line-height:    var(--type-h1-leading);
+  letter-spacing: var(--tracking-tight);
+  color:          var(--text-primary);
+  margin: 0;
+}
+
+h2 {
+  font-family:    var(--type-h2-family);
+  font-size:      var(--type-h2-size);
+  font-weight:    var(--type-h2-weight);
+  line-height:    var(--type-h2-leading);
+  letter-spacing: var(--tracking-tight);
+  color:          var(--text-primary);
+  margin: 0;
+}
+
+h3 {
+  font-family:    var(--type-h3-family);
+  font-size:      var(--type-h3-size);
+  font-weight:    var(--type-h3-weight);
+  line-height:    var(--type-h3-leading);
+  color:          var(--text-primary);
+  margin: 0;
+}
+
+p {
+  font-family:  var(--type-body-family);
+  font-size:    var(--type-body-size);
+  line-height:  var(--type-body-leading);
+  color:        var(--text-primary);
+  margin: 0;
+  text-align: left;
+}
+
+a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--text-accent);
+}
+
+code, pre, .mono {
+  font-family: var(--font-mono);
+  font-size:   var(--type-mono-size);
+}
